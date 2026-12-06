@@ -73,3 +73,6 @@ building the entire site. If my scope already includes implementation, finish
 that stage and validate the real UI and relevant checks. Keep current project
 decisions in .agents and private evidence in the ignored inventory. Do not post
 issues, commit, push or deploy unless my stated scope authorizes those actions.
+Give me brief progress updates in the communication language. Do not ask me to
+confirm choices I already answered or stop at a plan while authorized work
+remains.

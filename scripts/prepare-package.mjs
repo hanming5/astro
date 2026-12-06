@@ -4,7 +4,8 @@ import path from 'node:path'
 import {
   agentContextFiles,
   agentSkillNames,
-  agentSkillIndex
+  agentSkillIndex,
+  samlineSkillNames
 } from '../packages/cli/lib/agents.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -114,7 +115,41 @@ skillLock.skills = Object.fromEntries(
     agentSkillNames.includes(name)
   )
 )
-for (const name of agentSkillNames) {
+// Generic skills come from the published @samline/skills package, never a checkout.
+const samlineSkills = path.join(root, 'node_modules/@samline/skills')
+const samlineManifest = JSON.parse(
+  await readFile(path.join(samlineSkills, 'skills.json'), 'utf8')
+)
+const samlineIndex = JSON.parse(
+  await readFile(path.join(samlineSkills, 'skills-index.json'), 'utf8')
+)
+const siteProfile = samlineManifest.profiles.site.skills
+if (
+  siteProfile.length !== samlineSkillNames.length ||
+  siteProfile.some((name) => !samlineSkillNames.includes(name))
+)
+  throw new Error(
+    `samlineSkillNames differs from the @samline/skills site profile: ${siteProfile.join(', ')}`
+  )
+for (const name of samlineSkillNames) {
+  await cp(
+    path.join(samlineSkills, 'skills', name),
+    path.join(template, '.agents/skills', name),
+    { recursive: true }
+  )
+  skillLock.skills[name] = {
+    source: samlineManifest.source,
+    sourceType: 'samline',
+    version: samlineManifest.version,
+    computedHash: samlineIndex.skills[name].bundleHash
+  }
+}
+skillLock.skills = Object.fromEntries(
+  Object.entries(skillLock.skills).sort(([a], [b]) => a.localeCompare(b))
+)
+for (const name of agentSkillNames.filter(
+  (skill) => !samlineSkillNames.includes(skill)
+)) {
   if (
     ![
       'codebase-memory',

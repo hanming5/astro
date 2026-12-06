@@ -76,6 +76,48 @@ Follow the current CSS-first Tailwind tokens and rem conventions. Keep behavior
 inside the selected package or owning section. Do not recreate Forms/Formatter,
 modal or other package controllers merely to wrap them in a component.
 
+## Use the starter's primitives
+
+Every component has a README in its folder with the full API and a complete
+example; read it before using or changing the component. Never rebuild what a
+primitive already does.
+
+| Need                         | Use                             | Owns                                                        |
+| ---------------------------- | ------------------------------- | ----------------------------------------------------------- |
+| A content block of the page  | `Section` (`id` required)       | Semantics, anchor and vertical padding (`padded`, default on) |
+| Width and horizontal gutters | `Box` (`size`: default, narrow, wide, fluid) | Centered max width and inline gutters, nothing else |
+| A heading                    | `H` (`level` 1–6 required)      | The outline level; classes set its look                     |
+| An internal or external link | `Link`                          | Locale-aware URLs and safe new-tab links                    |
+| An action or styled link     | `Button`                        | Variants and interaction states                             |
+| An icon                      | `FaIcon`                        | Inline SVG at build time, no glyphs                         |
+| Form controls                | `Fields`                        | Shared labels, help, errors and layout                      |
+| Metadata                     | `SEO` (through `Main`)          | Title, description, canonical and share image               |
+| Locale switch, theme         | `LanguagePicker`, `Theme`       | Equivalent route per locale; light or dark mode             |
+
+The canonical section:
+
+```astro
+<Section id='overview' aria-labelledby='overview-title'>
+  <Box>
+    <H level={2} id='overview-title' class='text-2xl font-semibold'>
+      {t.title}
+    </H>
+    <p>{t.description}</p>
+  </Box>
+</Section>
+```
+
+- Section never sets width and Box never sets vertical spacing; do not add
+  padding to Box or `max-width` to Section.
+- Nesting Boxes adds their gutters; use sibling Boxes for different widths in
+  one section.
+- Name each section by a real heading through `aria-labelledby`, or a translated
+  `aria-label` when it has none. IDs are unique on the page.
+- Choose the heading level from the page outline, never from visual size: one
+  `level={1}` per page.
+- A domain section lives in `src/sections/<Name>/index.astro` and is rendered by
+  a page inside `Main`; `src/components/` holds only reusable parts.
+
 ## Preserve rendering and integration boundaries
 
 Public pages default to SSG. Server Islands, active Actions, private routes and
@@ -94,6 +136,29 @@ operations. Keep private credentials and upstream tokens server-side. Protected
 operations authorize their own request/resource; a route guard alone is not an
 operation permission check. Do not infer external connectivity from installation
 or mocked tests.
+
+## Known Astro traps
+
+- Resolve props such as `type` before spreading attributes: a static attribute
+  written next to `{...rest}` silently overrides the caller's value.
+- Astro joins adjacent words across element boundaries: write explicit string
+  spaces (`{' '}`) where styled text meets plain text.
+- The starter's Fonts API does not preload fonts by default (see
+  frontend-conventions). If a project adds a manual preload for self-hosted font
+  files, import the file with Vite's `?url` so the preloaded hashed URL is the
+  one the CSS requests; a hand-written path downloads the font twice.
+- Exclude non-source folders from Tailwind scanning with `@source not "<dir>"`;
+  scanned tool output keeps dead CSS alive.
+- Keep Sharp external to the SSR bundle when runtime images are enabled; a
+  bundled Sharp fails in the Function.
+- Page-transition traps (body swap, scroll order, containing blocks) live in the
+  `view-transitions` skill.
+
+Generic rules for every stack live in @samline/skills (`samline-frontend`,
+`samline-components`, `samline-motion`, `samline-i18n`, `samline-qa`); this skill
+only adds what is specific to Astro and this starter. Where a generic skill differs
+from the project's `.agents` memory, DESIGN.md or this skill, the project and
+this skill win.
 
 ## Keep updates deliberate
 

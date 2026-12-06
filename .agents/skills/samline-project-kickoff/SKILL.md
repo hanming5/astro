@@ -6,6 +6,11 @@ license: MIT
 
 # Prepare a project from design references
 
+The generic kickoff (inputs, copy rule, rendering per route, project setup,
+DESIGN.md) lives in `samline-kickoff` from @samline/skills; this skill adds the
+@samline/astro installer, design inventory and starter specifics, and wins where
+they differ.
+
 Keep setup, analysis, proposals, implementation and validation as separate states.
 For a reusable user brief, see [the kickoff prompt](references/kickoff-prompt.md).
 For design analysis, read [the inventory contract](references/design-inventory.md).
@@ -23,8 +28,9 @@ new branch inherits its starting files; clarify an ambiguous request for a
 
 Discover known choices from the project and user brief: goal, workspace,
 references and access, asset status, manager, runtime, locales, deployment target,
-integrations and Git scope. Ask only about missing choices that affect the work;
-continue independent analysis while awaiting answers. Do not inherit brand,
+integrations and Git scope. Ask only about missing choices that affect the work,
+never again about a choice already answered; continue independent analysis while
+awaiting answers. Do not inherit brand,
 language, providers or commercial content from another project.
 
 Use samline-astro for distribution conventions and Astro guidance for framework
@@ -57,7 +63,17 @@ Start with SSG and identify build-time versus per-request data per block. Propos
 Server Islands only where runtime needs and the chosen adapter support them.
 When Forms/Formatter, Fields, Ticker or Drawer are installed and applicable,
 reuse their public APIs and behavior owners. Do not make optional dependencies
-mandatory or introduce parallel state/validation engines.
+mandatory or introduce parallel state/validation engines. Map each interactive
+pattern in the reference to a samline package before proposing custom code: use
+the samline-catalog skill when available, otherwise each package's own skill at
+https://samline.github.io/<name>/skills/<name>/SKILL.md. Typical matches are Ticker for marquees and
+continuous carousels, Drawer for sheets and panels, Notify for toasts,
+Autocomplete for suggestion inputs, Reveal and Counter for entrances and
+figures, Scroll-spy and Scroll-to for in-page navigation, Horizontal-scroll for
+pinned sideways rows, Scroll-lock for overlays and Theme for light/dark. Record
+each choice; do not turn every undefined action into a Drawer, and replace
+provisional behavior with the real action. Composite fields read as one control; a textarea grows with its content
+without manual resize where supported; an enabled select uses a pointer cursor.
 
 ## Analyze references and preserve evidence
 
@@ -100,7 +116,8 @@ aligned at the start and actions in a consistent ending area. Do not compete wit
 library-owned transforms or replay entrances on already visible content.
 
 Run the project's applicable checks/build when source changes. Start/manage its
-server through the documented owner and confirm HTTP readiness. A build does not
+server through the documented owner, without starting a duplicate or stopping
+processes it does not own, and confirm HTTP readiness. A build does not
 prove responsive behavior; mocks do not prove a live provider connection. During
 authorized provider integration, use only necessary private configuration, keep
 secrets out of browser output/evidence/Git, and report real authentication errors
@@ -117,7 +134,9 @@ deployed/physical-device findings distinct.
 
 Keep current decisions and open work in the project's existing .agents structure;
 API docs stay beside components. Keep local evidence pointers, current revision,
-coverage gaps and the next action in .local/design-inventory/README.md. Do not
+coverage gaps and the next action in .local/design-inventory/README.md: what was
+done, on which branch, the current revision, what was checked, what is left and
+how to continue, so a new agent can resume without the chat. Do not
 write chat histories, session diaries or test-run ledgers into project memory.
 
 For upstream findings, identify the owner and installed version, check current
@@ -127,6 +146,7 @@ preferences. Prepare a reproducible report in .local/upstream/<package>.md
 or preference, issue link and state); post it only when authorized. This
 skill grants no permission to publish issues, push, deploy or read secrets.
 
-Finish with actual setup choices, evidence links, coverage and access limits,
+Give brief progress updates in the communication language. Do not end at a plan
+while authorized work remains. Finish with actual setup choices, evidence links, coverage and access limits,
 confirmed decisions, unresolved dependencies and the next scoped stage. Report
 only checks actually performed and separate local results from live behavior.

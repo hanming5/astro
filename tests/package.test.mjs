@@ -176,6 +176,11 @@ test(
       'samline-astro',
       'samline-project-kickoff',
       'view-transitions',
+      'samline-workflow',
+      'samline-kickoff',
+      'samline-frontend',
+      'samline-components',
+      'samline-qa',
       'vite',
       'seo',
       'accessibility',
@@ -400,6 +405,8 @@ test(
     assert.ok(!skillLock.skills['samline-astro'])
     assert.ok(!skillLock.skills['samline-project-kickoff'])
     assert.ok(!skillLock.skills['view-transitions'])
+    for (const name of ['samline-workflow', 'samline-kickoff', 'samline-qa'])
+      assert.equal(skillLock.skills[name]?.sourceType, 'samline', name)
     for (const file of [
       'SKILL.md',
       'references/kickoff-prompt.md',

@@ -2,7 +2,21 @@ import { readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { features } from './features/registry.mjs'
 
+// Generic skills from @samline/skills (profile "site"), copied by prepare-package.
+export const samlineSkillNames = [
+  'samline-workflow',
+  'samline-catalog',
+  'samline-kickoff',
+  'samline-frontend',
+  'samline-components',
+  'samline-motion',
+  'samline-i18n',
+  'samline-qa',
+  'samline-debugging'
+]
+
 export const agentSkillNames = [
+  ...samlineSkillNames,
   'accessibility',
   'astro',
   'samline-astro',
@@ -58,6 +72,12 @@ Use Codebase Memory through MCP or its CLI for structural codebase inspection.
 If neither is available, follow the bundled skill to install the official CLI.
 Read source for coverage gaps. Modern Web Guidance applies to HTML, CSS and
 client-side JavaScript work.
+
+The samline-* skills come from @samline/skills and hold the generic way of
+working (workflow, kickoff, frontend, components, motion, i18n, QA, debugging).
+samline-astro, samline-project-kickoff and view-transitions add what is
+specific to this starter and win over the generic skills. Refresh the generic
+skills with \`npx @samline/skills check\` and \`add --force\`.
 
 For a new project or design handoff, use samline-project-kickoff and its
 [copyable prompt](./samline-project-kickoff/references/kickoff-prompt.md).
